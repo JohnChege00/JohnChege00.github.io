@@ -31,6 +31,10 @@ Other work is documented on the [Projects page](https://johnchege00.github.io/pr
 
 ## Technology
 
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=html,css,js,git,github" alt="HTML5, CSS3, JavaScript, Git and GitHub icons" />
+</p>
+
 - HTML5
 - CSS3
 - JavaScript
@@ -62,7 +66,6 @@ For a local development server, you can use the Live Server extension in Visual 
 │   └── projects.js
 ├── projects/
 │   └── index.html
-├── index.html
 └── README.md
 ```
 
@@ -70,4 +73,3 @@ For a local development server, you can use the Live Server extension in Visual 
 
 - **Portfolio:** https://johnchege00.github.io/
 - **GitHub:** https://github.com/JohnChege00
-
