@@ -1,6 +1,7 @@
 window.PROJECTS = [
   {
     slug: "student-clearance-system",
+    liveUrl: "https://enhanced-online-student-clearance-system.onrender.com/",
     name: "Enhanced Online Student Clearance System",
     tagline: "Online clearance and graduation application system for a university.",
     tags: ["Node.js", "Express.js", "PostgreSQL", "EJS", "OCR", "QR Verification", "SMS & Email Notifications"],
@@ -29,6 +30,7 @@ window.PROJECTS = [
   },
   {
     slug: "trendingbriefings",
+    liveUrl: "https://trendingbriefings.onrender.com/",
     name: "TrendingBriefings",
     tagline: "A Kenyan digital publication built on a custom Node.js content stack.",
     tags: ["Node.js", "Express.js", "EJS", "PostgreSQL", "TinyMCE", "SEO"],
@@ -79,6 +81,7 @@ window.PROJECTS = [
   },
   {
     slug: "vifinity",
+    liveUrl: "https://vifinity-agency.onrender.com/",
     name: "Vifinity",
     tagline: "Digital agency website focused on responsive front-end and UI/UX.",
     tags: ["HTML", "CSS", "JavaScript", "Responsive Design", "SEO"],
@@ -103,6 +106,7 @@ window.PROJECTS = [
   },
   {
     slug: "murcc-graphics",
+    liveUrl: "https://murccgraphics.onrender.com/",
     name: "Murcc Graphics",
     tagline: "Portfolio and business website for a graphic designer, with a CMS backend.",
     tags: ["Node.js", "Express.js", "EJS", "CMS", "Responsive Design"],
