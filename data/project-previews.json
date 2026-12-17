@@ -1,0 +1,26 @@
+{
+  "student-clearance-system": {
+    "url": "https://enhanced-online-student-clearance-system.onrender.com/",
+    "title": "Enhanced Online Student Clearance System",
+    "description": "Online clearance and graduation application system for a university.",
+    "image_url": ""
+  },
+  "trendingbriefings": {
+    "url": "https://trendingbriefings.onrender.com/",
+    "title": "TrendingBriefings",
+    "description": "A Kenyan digital publication built on a custom Node.js content stack.",
+    "image_url": ""
+  },
+  "vifinity": {
+    "url": "https://vifinity-agency.onrender.com/",
+    "title": "Vifinity",
+    "description": "Digital agency website focused on responsive front-end and UI/UX.",
+    "image_url": ""
+  },
+  "murcc-graphics": {
+    "url": "https://murccgraphics.onrender.com/",
+    "title": "Murcc Graphics",
+    "description": "Portfolio and business website for a graphic designer, with a CMS backend.",
+    "image_url": ""
+  }
+}
