@@ -32,7 +32,7 @@
   }
 
   DATA.siteTypes.forEach(function (type, i) {
-    var id = "type-" + type.id;
+    var id = "type-" + escapeHtml(type.id);
     var wrap = document.createElement("label");
     wrap.className = "estimator-option";
     wrap.setAttribute("for", id);
@@ -46,7 +46,7 @@
   });
 
   DATA.addons.forEach(function (addon) {
-    var id = "addon-" + addon.id;
+    var id = "addon-" + escapeHtml(addon.id);
     var wrap = document.createElement("label");
     wrap.className = "estimator-check";
     wrap.setAttribute("for", id);
@@ -59,7 +59,7 @@
   });
 
   DATA.design.forEach(function (d, i) {
-    var id = "design-" + d.id;
+    var id = "design-" + escapeHtml(d.id);
     var wrap = document.createElement("label");
     wrap.className = "estimator-check";
     wrap.setAttribute("for", id);
