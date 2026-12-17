@@ -20,6 +20,10 @@
   resultUsd.parentNode.insertBefore(noticeEl, resultUsd.nextSibling);
   var amountEl = resultMin.parentNode;
 
+  function escapeHtml(value) {
+    return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll(String.fromCharCode(39), "&#39;");
+  }
+
   function formatKes(n) {
     return "KES " + Math.round(n).toLocaleString("en-KE");
   }
@@ -33,7 +37,7 @@
     wrap.className = "estimator-option";
     wrap.setAttribute("for", id);
     wrap.innerHTML =
-      '<input type="radio" name="site-type" id="' + id + '" value="' + type.id + '"' + (i === 0 ? " checked" : "") + '>' +
+      '<input type="radio" name="site-type" id="' + id + '" value="' + escapeHtml(type.id) + '"' + (i === 0 ? " checked" : "") + '>' +
       '<span class="estimator-option-body">' +
       '<span class="estimator-option-title">' + type.label + "</span>" +
       '<span class="estimator-option-desc">' + type.description + "</span>" +
@@ -48,7 +52,7 @@
     wrap.setAttribute("for", id);
     var noteHtml = addon.note ? '<span class="estimator-pages-note">' + addon.note + "</span>" : "";
     wrap.innerHTML =
-      '<input type="checkbox" name="addon" id="' + id + '" value="' + addon.id + '">' +
+      '<input type="checkbox" name="addon" id="' + id + '" value="' + escapeHtml(addon.id) + '">' +
       '<span><span>' + addon.label + "</span>" + noteHtml + "</span>";
     addonList.appendChild(wrap);
     addonEls[addon.id] = wrap;
@@ -60,7 +64,7 @@
     wrap.className = "estimator-check";
     wrap.setAttribute("for", id);
     wrap.innerHTML =
-      '<input type="radio" name="design" id="' + id + '" value="' + d.id + '"' + (i === 0 ? " checked" : "") + '>' +
+      '<input type="radio" name="design" id="' + id + '" value="' + escapeHtml(d.id) + '"' + (i === 0 ? " checked" : "") + '>' +
       "<span>" + d.label + "</span>";
     designList.appendChild(wrap);
   });
@@ -133,7 +137,7 @@
         var range = item.min === item.max
           ? (item.min === 0 ? "Included" : formatKes(item.min))
           : formatKes(item.min) + " - " + formatKes(item.max);
-        return '<li><span>' + item.label + '</span><span class="estimator-breakdown-amount">' + range + "</span></li>";
+        return '<li><span>' + escapeHtml(item.label) + '</span><span class="estimator-breakdown-amount">' + range + "</span></li>";
       })
       .join("");
   }
