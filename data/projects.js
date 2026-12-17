@@ -24,7 +24,7 @@ window.PROJECTS = [
     },
     featured: true,
     github: "",
-    demo: "",
+    demo: "https://enhanced-online-student-clearance-system.onrender.com/",
     caseStudyUrl: "/projects#student-clearance-system"
   },
   {
@@ -50,7 +50,7 @@ window.PROJECTS = [
     },
     featured: true,
     github: "",
-    demo: "",
+    demo: "https://trendingbriefings.onrender.com/",
     caseStudyUrl: "/projects#trendingbriefings"
   },
   {
@@ -98,7 +98,7 @@ window.PROJECTS = [
     },
     featured: false,
     github: "",
-    demo: "",
+    demo: "https://vifinity-agency.onrender.com/",
     caseStudyUrl: "/projects#vifinity"
   },
   {
@@ -122,8 +122,32 @@ window.PROJECTS = [
     },
     featured: false,
     github: "",
-    demo: "",
+    demo: "https://murccgraphics.onrender.com/",
     caseStudyUrl: "/projects#murcc-graphics"
+  },
+  {
+    slug: "personal-portfolio",
+    name: "Personal Portfolio Website",
+    tagline: "Personal website showcasing projects, professional background and contact information.",
+    tags: ["HTML", "CSS", "JavaScript", "GitHub Pages", "SEO"],
+    techIcons: {
+      "HTML": "html5",
+      "CSS": "css3",
+      "JavaScript": "javascript",
+      "GitHub Pages": "github",
+      "SEO": "fa-search"
+    },
+    techColors: {
+      "HTML": "#E34F26",
+      "CSS": "#1572B6",
+      "JavaScript": "#F7DF1E",
+      "GitHub Pages": "#181717",
+      "SEO": "#D62828"
+    },
+    featured: false,
+    github: "https://github.com/JohnChege00/JohnChege00.github.io",
+    demo: "https://johnchege00.github.io/",
+    caseStudyUrl: "/projects#personal-portfolio"
   },
   {
     slug: "school-finance-workbook",
