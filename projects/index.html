@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="canonical" href="https://JohnChege00.github.io/projects">
+  <link rel="canonical" href="https://johnchege00.github.io/projects">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <meta charset="UTF-8">
@@ -12,12 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects, John Chege">
 <meta property="og:description" content="Case studies covering a student clearance system, a digital publication platform, an agency site and a school finance workbook.">
-<meta property="og:url" content="https://JohnChege00.github.io/projects">
+<meta property="og:url" content="https://johnchege00.github.io/projects">
 <meta property="og:site_name" content="John Chege">
+<meta property="og:image" content="https://johnchege00.github.io/assets/images/og-cover.svg">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Projects, John Chege">
 <meta name="twitter:description" content="Case studies covering a student clearance system, a digital publication platform, an agency site and a school finance workbook.">
+<meta name="twitter:image" content="https://johnchege00.github.io/assets/images/og-cover.svg">
 
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -265,8 +267,8 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://JohnChege00.github.io/"},
-    {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://JohnChege00.github.io/projects"}
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://johnchege00.github.io/"},
+    {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://johnchege00.github.io/projects"}
   ]
 }
 </script>
@@ -284,7 +286,7 @@
       </svg>
       John Chege
     </a>
-    <nav class="nav-primary" data-nav-primary aria-label="Primary">
+    <nav id="primary-nav" class="nav-primary" data-nav-primary aria-label="Primary">
       <ul class="nav-list">
         <li><a href="/">Home</a></li>
         <li><a href="/about">About</a></li>
@@ -640,17 +642,21 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    function escapeHtml(value) { return String(value).replace(/[&<>\"']/g, function (char) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' }[char]; }); }
+
     function renderTechTags(tags, techIcons, techColors) {
         if (!tags) return '';
         return tags.map(function(tag) {
             var iconName = techIcons && techIcons[tag] ? techIcons[tag] : 'fa-code';
-            var color = techColors && techColors[tag] ? techColors[tag] : '#D62828';
+            iconName = /^[a-z0-9-]+$/i.test(iconName) ? iconName : 'fa-code';
+            var color = techColors && /^#[0-9a-f]{6}$/i.test(techColors[tag] || '') ? techColors[tag] : '#D62828';
+            var safeTag = escapeHtml(tag);
             
             if (iconName && !iconName.startsWith('fa-')) {
                 if (iconName === 'burpsuite') {
-                    return '<span class="tag tech-tag"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="fill:' + color + '"><path d="M0 0v24h24V0Zm11.063 3.357h1.874v2.756L10.41 9.2h2.527v3.748h4.579l-4.578 5.592v2.104h-1.876v-2.758l2.528-3.086h-2.527V11.05h-4.58l4.58-5.592Z"/></svg> ' + tag + '</span>';
+                    return '<span class="tag tech-tag"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="fill:' + escapeHtml(color) + '"><path d="M0 0v24h24V0Zm11.063 3.357h1.874v2.756L10.41 9.2h2.527v3.748h4.579l-4.578 5.592v2.104h-1.876v-2.758l2.528-3.086h-2.527V11.05h-4.58l4.58-5.592Z"/></svg> ' + safeTag + '</span>';
                 } else if (iconName === 'css3') {
-                    return '<span class="tag tech-tag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="16" height="16"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/><path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z"/><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"/><path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"/></svg> ' + tag + '</span>';
+                    return '<span class="tag tech-tag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="16" height="16"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/><path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z"/><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"/><path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"/></svg> ' + safeTag + '</span>';
                 } else if (iconName === 'microsoftexcel') {
                     return '<span class="tag tech-tag"><i class="fa-solid fa-file-excel" style="color:#217346"></i> ' + tag + '</span>';
                 } else {
