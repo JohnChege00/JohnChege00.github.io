@@ -31,13 +31,13 @@ window.PROJECTS = [
     slug: "trendingbriefings",
     name: "TrendingBriefings",
     tagline: "A Kenyan digital publication with a custom article publishing system and editorial CMS.",
-    tags: ["Node.js", "Express.js", "EJS", "PostgreSQL", "Tiptap", "Cloudinary"],
+    tags: ["Node.js", "Express.js", "EJS", "PostgreSQL", "Custom Editor", "Cloudinary"],
     techIcons: {
       "Node.js": "nodedotjs",
       "Express.js": "express",
       "EJS": "ejs",
       "PostgreSQL": "postgresql",
-      "Tiptap": "fa-pen-to-square",
+      "Custom Editor": "fa-pen-to-square",
       "Cloudinary": "cloudinary"
     },
     techColors: {
@@ -45,7 +45,7 @@ window.PROJECTS = [
       "Express.js": "#000000",
       "EJS": "#B4CA65",
       "PostgreSQL": "#4169E1",
-      "Tiptap": "#D62828",
+      "Custom Editor": "#D62828",
       "Cloudinary": "#3448C5"
     },
     featured: true,
