@@ -30,23 +30,23 @@ window.PROJECTS = [
   {
     slug: "trendingbriefings",
     name: "TrendingBriefings",
-    tagline: "A Kenyan digital publication built on a custom Node.js content stack.",
-    tags: ["Node.js", "Express.js", "EJS", "PostgreSQL", "TinyMCE", "SEO"],
+    tagline: "A Kenyan digital publication with a custom article publishing system and editorial CMS.",
+    tags: ["Node.js", "Express.js", "EJS", "PostgreSQL", "Tiptap", "Cloudinary"],
     techIcons: {
       "Node.js": "nodedotjs",
       "Express.js": "express",
       "EJS": "ejs",
       "PostgreSQL": "postgresql",
-      "TinyMCE": "tinymce",
-      "SEO": "fa-search"
+      "Tiptap": "fa-pen-to-square",
+      "Cloudinary": "cloudinary"
     },
     techColors: {
       "Node.js": "#339933",
       "Express.js": "#000000",
       "EJS": "#B4CA65",
       "PostgreSQL": "#4169E1",
-      "TinyMCE": "#2489C8",
-      "SEO": "#D62828"
+      "Tiptap": "#D62828",
+      "Cloudinary": "#3448C5"
     },
     featured: true,
     github: "",
