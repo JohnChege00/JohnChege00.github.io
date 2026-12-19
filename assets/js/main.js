@@ -54,7 +54,9 @@
       var tags = p.tags.slice(0, 4).map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("");
       var image = p.image ? '<div class="project-image-wrapper"><img class="project-image" src="' + p.image + '" alt="' + p.name + '" loading="lazy" decoding="async"></div>' : "";
       var links = p.portfolioLinks ? '<div class="project-portfolio-links">' + p.portfolioLinks.map(function (link) { return '<a href="' + link.url + '" target="_blank" rel="noopener noreferrer">' + link.label + ' ↗</a>'; }).join("") + '</div>' : '<span class="card-link-arrow">View case study &rarr;</span>';
-      return '<article class="project-preview-card">' + image + '<div class="project-content"><span class="idx">' + num + "</span><h3>" + p.name + "</h3><p>" + p.tagline + '</p><div class="tag-row">' + tags + '</div>' + links + '</div></article>';
+      var opening = p.portfolioLinks ? '<article class="project-preview-card">' : '<a class="project-preview-card" href="' + p.caseStudyUrl + '">';
+      var closing = p.portfolioLinks ? '</article>' : '</a>';
+      return opening + image + '<div class="project-content"><span class="idx">' + num + "</span><h3>" + p.name + "</h3><p>" + p.tagline + '</p><div class="tag-row">' + tags + '</div>' + links + '</div>' + closing;
     }).join("");
     previewMount.innerHTML = html;
   }
