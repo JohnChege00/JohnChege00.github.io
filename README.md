@@ -22,6 +22,7 @@ The site includes:
 | Project | Description | Link |
 |---|---|---|
 | Enhanced Online Student Clearance System | Online student clearance and graduation application system. | [View project](https://enhanced-online-student-clearance-system.onrender.com/) |
+| Esther Ntinyari — Portfolio Suite | Three connected websites for modelling, runway and personal portfolio content. | [Modelling portfolio](https://johnchege00.github.io/esther-ntinyari/) · [Runway portfolio](https://johnchege00.github.io/esther-ntinyari-runway/) · [Polaroid visual diary](https://johnchege00.github.io/Esther-ntinyari-polaroid-/) |
 | TrendingBriefings | Kenyan digital publication built on a custom Node.js content stack. | [Visit website](https://trendingbriefings.onrender.com/) |
 | Vifinity | Digital agency website. | [Visit website](https://vifinity-agency.onrender.com/) |
 | Murcc Graphics | Portfolio and business website for a graphic designer. | [Visit website](https://murccgraphics.onrender.com/) |
