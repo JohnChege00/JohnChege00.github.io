@@ -363,7 +363,53 @@ button:focus:not(:focus-visible) {
 
 @media (max-width: 900px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(10px, 2.5vw, 24px);
+  }
+
+  .hero-name {
+    font-size: clamp(1.55rem, 5.5vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-role {
+    font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+    margin-bottom: 12px;
+  }
+
+  .hero-intro {
+    font-size: clamp(0.78rem, 2vw, 1rem);
+    margin-bottom: 16px;
+  }
+
+  .hero-actions {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .hero-actions .btn {
+    padding: 9px 11px;
+    font-size: clamp(0.68rem, 1.8vw, 0.82rem);
+  }
+
+  .hero-links {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: clamp(0.65rem, 1.7vw, 0.8rem);
+  }
+
+  .code-panel pre {
+    padding: clamp(8px, 1.8vw, 16px);
+    font-size: clamp(0.48rem, 1.55vw, 0.78rem);
+    line-height: 1.55;
+  }
+
+  .code-panel-bar {
+    padding: 7px 9px;
+  }
+
+  .code-panel-bar span.filename {
+    font-size: clamp(0.58rem, 1.5vw, 0.72rem);
   }
 }
 
