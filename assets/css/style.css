@@ -503,7 +503,19 @@ button:focus:not(:focus-visible) {
   margin-top: auto;
 }
 
+.tag img,
+.tech-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  vertical-align: middle;
+  flex: 0 0 16px;
+}
+
 .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   border: 1px solid var(--line-strong);
