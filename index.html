@@ -592,7 +592,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         featured.forEach(function(project, index) {
             var num = String(index + 1).padStart(2, '0');
-            var imagePath = '/assets/images/projects/' + project.slug + '.png';
+            var imagePath = project.image || ('/assets/images/projects/' + project.slug + '.png');
 
             html += '<a class="project-preview-card" href="' + project.caseStudyUrl + '">';
             html += '<div class="project-image-wrapper">';
