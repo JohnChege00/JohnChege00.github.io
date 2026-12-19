@@ -51,11 +51,11 @@
     var items = window.PROJECTS.filter(function (p) { return p.featured; });
     var html = items.map(function (p, i) {
       var num = String(i + 1).padStart(2, "0");
-      var tags = p.tags.slice(0, 4).map(function (t) {
+      var tags = p.tags.map(function (t) {
         var iconName = p.techIcons && p.techIcons[t] ? p.techIcons[t] : "";
         var color = p.techColors && p.techColors[t] ? p.techColors[t].replace("#", "") : "D62828";
         var icon = "";
-        if (iconName && iconName.indexOf("fa-") === 0) {
+        if (iconName && iconName.indexOf("brand:") === 0) {\n          icon = '<i class="fa-brands fa-' + iconName.slice(6) + '" aria-hidden="true" style="color:#' + color + ';"></i>';\n        } else if (iconName && iconName.indexOf("fa-") === 0) {
           icon = '<i class="fa-solid ' + iconName + '" aria-hidden="true"></i>';
         } else if (iconName) {
           icon = '<img src="https://cdn.simpleicons.org/' + iconName + '/' + color + '" alt="" width="14" height="14" loading="lazy">';
