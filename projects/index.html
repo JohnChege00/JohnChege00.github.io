@@ -489,6 +489,61 @@
   </svg>
 </a>
 
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (!window.PROJECTS) return;
+  var root = document.querySelector(".section .wrap");
+  if (!root) return;
+  var existing = new Set(Array.from(root.querySelectorAll(".case-study[id]")).map(function (el) { return el.id; }));
+  var ordered = [
+    "student-clearance-system",
+    "esther-ntinyari-portfolios",
+    "trendingbriefings",
+    "vulnerability-scanner",
+    "vifinity",
+    "murcc-graphics",
+    "school-finance-workbook",
+    "personal-portfolio"
+  ];
+  function iconMarkup(project, tag) {
+    var name = project.techIcons && project.techIcons[tag];
+    var color = project.techColors && project.techColors[tag] ? project.techColors[tag].replace("#", "") : "D62828";
+    if (name && name.indexOf("fa-") === 0) return '<i class="fa-solid ' + name + '" aria-hidden="true"></i>';
+    if (name) return '<img src="https://cdn.simpleicons.org/' + name + '/' + color + '" alt="" width="18" height="18" loading="lazy" decoding="async">';
+    return '<i class="fa-solid fa-code" aria-hidden="true"></i>';
+  }
+  window.PROJECTS.forEach(function (project) {
+    var id = project.slug;
+    if (existing.has(id)) return;
+    var article = document.createElement("article");
+    article.className = "case-study generated-case-study";
+    article.id = id;
+    var links = project.portfolioLinks || [];
+    if (project.demo) links.push({label:"View project",url:project.demo});
+    var linkMarkup = links.map(function (link) {
+      return '<a class="tag" href="' + link.url + '" target="_blank" rel="noopener noreferrer">' + link.label + ' ↗</a>';
+    }).join("");
+    var tags = (project.tags || []).map(function (tag) {
+      return '<span class="tech-tag">' + iconMarkup(project, tag) + '<span>' + tag + '</span></span>';
+    }).join("");
+    var description = project.tagline || project.name;
+    article.innerHTML =
+      '<header class="case-header"><div><span class="meta-strip" style="margin-bottom:8px"><span>' +
+      String(ordered.indexOf(id) + 1).padStart(2, "0") + ' / project</span></span><h3>' + project.name +
+      '</h3><p class="case-tagline">' + description + '</p></div><div class="case-header-links">' + linkMarkup +
+      '</div></header><div class="case-body"><div class="case-block"><h4>Project overview</h4><p>' +
+      description + '</p></div><aside class="stack-panel"><h4>Technology stack</h4><div class="tag-row">' +
+      tags + '</div></aside></div>';
+    root.appendChild(article);
+  });
+  ordered.forEach(function (id) {
+    var item = document.getElementById(id);
+    if (item && item.parentElement === root) root.appendChild(item);
+  });
+});
+</script>
+
 <script src="/data/config.js"></script>
 <script src="/data/projects.js"></script>
 <script src="/assets/js/main.js"></script>
