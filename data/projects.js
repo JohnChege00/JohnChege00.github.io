@@ -2,7 +2,7 @@ window.PROJECTS = [
   {
     slug: "esther-ntinyari-portfolios",
     name: "Esther Ntinyari — Portfolio Suite",
-    tagline: "Three connected websites presenting Esther's modelling work, runway portfolio and personal visual diary.",
+    tagline: "A model needs a space to showcase their work. Three connected websites give Esther dedicated spaces for modelling, runway and personal moments.",
     image: "https://johnchege00.github.io/esther-ntinyari/assets/images/image%208.jpg",
     tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "GitHub Pages", "SEO"],
     techIcons: {"HTML5":"html5","CSS3":"css3","JavaScript":"javascript","GitHub Pages":"github","Responsive Design":"fa-mobile-alt","SEO":"fa-search"},
