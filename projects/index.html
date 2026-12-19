@@ -765,7 +765,9 @@ document.addEventListener('DOMContentLoaded', function() {
             var iconName = techIcons && techIcons[tag] ? techIcons[tag] : 'fa-code';
             var color = techColors && techColors[tag] ? techColors[tag] : '#D62828';
             
-            if (iconName && iconName.indexOf('brand:') === 0) { return '<span class="tag tech-tag"><i class="fa-brands fa-' + iconName.slice(6) + '" style="color:' + color + '" aria-hidden="true"></i> ' + tag + '</span>'; } else if (iconName && !iconName.startsWith('fa-')) {
+            if (iconName && iconName.indexOf('devicon:') === 0) {
+                return '<span class="tag tech-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/' + iconName.slice(8) + '.svg" alt="" width="16" height="16" loading="lazy"> ' + tag + '</span>';
+            } else if (iconName && iconName.indexOf('brand:') === 0) { return '<span class="tag tech-tag"><i class="fa-brands fa-' + iconName.slice(6) + '" style="color:' + color + '" aria-hidden="true"></i> ' + tag + '</span>'; } else if (iconName && !iconName.startsWith('fa-')) {
                 if (iconName === 'burpsuite') {
                     return '<span class="tag tech-tag"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="fill:' + color + '"><path d="M0 0v24h24V0Zm11.063 3.357h1.874v2.756L10.41 9.2h2.527v3.748h4.579l-4.578 5.592v2.104h-1.876v-2.758l2.528-3.086h-2.527V11.05h-4.58l4.58-5.592Z"/></svg> ' + tag + '</span>';
                 } else if (iconName === 'css3') {
