@@ -55,7 +55,9 @@
         var iconName = p.techIcons && p.techIcons[t] ? p.techIcons[t] : "";
         var color = p.techColors && p.techColors[t] ? p.techColors[t].replace("#", "") : "D62828";
         var icon = "";
-        if (iconName && iconName.indexOf("brand:") === 0) {
+        if (iconName && iconName.indexOf("devicon:") === 0) {
+          icon = '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/' + iconName.slice(8) + '.svg" alt="" width="16" height="16" loading="lazy">';
+        } else if (iconName && iconName.indexOf("brand:") === 0) {
           icon = '<i class="fa-brands fa-' + iconName.slice(6) + '" aria-hidden="true" style="color:#' + color + ';"></i>';
         } else if (iconName && iconName.indexOf("fa-") === 0) {
           icon = '<i class="fa-solid ' + iconName + '" aria-hidden="true" style="color:#' + color + ';"></i>';
