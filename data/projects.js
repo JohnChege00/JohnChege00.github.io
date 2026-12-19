@@ -5,7 +5,7 @@ window.PROJECTS = [
     tagline: "A model needs a space to showcase their work. Three connected websites give Esther dedicated spaces for modelling, runway and personal moments.",
     image: "https://johnchege00.github.io/esther-ntinyari/assets/images/image%208.jpg",
     tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "GitHub Pages", "SEO"],
-    techIcons: {"HTML5":"brand:html5","CSS3":"brand:css3-alt","JavaScript":"brand:js","GitHub Pages":"brand:github","Responsive Design":"fa-mobile-screen-button","SEO":"fa-magnifying-glass"},
+    techIcons: {"HTML5":"html5","CSS3":"css3","JavaScript":"javascript","GitHub Pages":"github","Responsive Design":"fa-mobile-screen-button","SEO":"fa-magnifying-glass"},
     techColors: {"HTML5":"#E34F26","CSS3":"#1572B6","JavaScript":"#F7DF1E","GitHub Pages":"#181717","Responsive Design":"#D62828","SEO":"#D62828"},
     featured: true,
     github: "",
