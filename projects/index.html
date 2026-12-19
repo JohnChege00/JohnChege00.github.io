@@ -44,6 +44,25 @@
   box-shadow: 0 8px 24px rgba(20, 17, 15, 0.08);
 }
 
+.esther-case-study{display:grid;grid-template-columns:minmax(220px,36%) minmax(0,1fr);grid-template-areas:"portrait heading" "details details"}
+.esther-case-study>.case-image-wrapper{grid-area:portrait;aspect-ratio:3/4;height:auto;min-height:100%;display:flex;align-items:center;justify-content:center}
+.esther-case-study>.case-image-wrapper .case-image{object-fit:contain;object-position:center}
+.esther-case-study>.case-header{grid-area:heading;align-self:center;border-bottom:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,3vw,36px)}
+.esther-case-study>.case-header-links{align-self:flex-start}
+.esther-case-study>.case-body{grid-area:details;border-top:1px solid var(--line-strong)}
+.esther-case-study .tech-tag{background:var(--white)!important;color:var(--ink)!important}
+.esther-case-study .tech-tag img{width:18px!important;height:18px!important;object-fit:contain}
+.esther-case-study .tech-tag i{color:var(--red-dark);font-size:16px;width:18px}
+@media(max-width:640px){
+ .esther-case-study{grid-template-columns:minmax(112px,34%) minmax(0,1fr);grid-template-areas:"portrait heading" "details details"}
+ .esther-case-study>.case-image-wrapper{aspect-ratio:3/4;min-height:0}
+ .esther-case-study>.case-header{padding:16px 12px;gap:10px}
+ .esther-case-study>.case-header h3{font-size:1.08rem}
+ .esther-case-study>.case-header .case-tagline{font-size:.82rem;line-height:1.45}
+ .esther-case-study>.case-header-links{gap:6px}
+ .esther-case-study>.case-header-links .tag{font-size:.66rem;padding:4px 6px}
+ .esther-case-study>.case-body{grid-template-columns:1fr;padding:20px 16px}
+}
 .case-study.is-major {
   border-color: var(--black);
 }
@@ -371,7 +390,7 @@
         </div>
       </article>
 
-      <article class="case-study" id="esther-ntinyari-portfolios">
+      <article class="case-study esther-case-study" id="esther-ntinyari-portfolios">
         <div class="case-image-wrapper">
           <img class="case-image" src="https://johnchege00.github.io/esther-ntinyari/assets/images/image%208.jpg" alt="Esther Ntinyari modelling portfolio portrait" loading="lazy" decoding="async">
         </div>
@@ -405,7 +424,14 @@
           </div>
           <aside class="stack-panel">
             <h4>Technology</h4>
-            <div class="tag-row"></div>
+            <div class="tag-row">
+              <span class="tech-tag"><img src="https://cdn.simpleicons.org/html5/E34F26" alt=""><span>HTML5</span></span>
+              <span class="tech-tag"><img src="https://cdn.simpleicons.org/css3/1572B6" alt=""><span>CSS3</span></span>
+              <span class="tech-tag"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt=""><span>JavaScript</span></span>
+              <span class="tech-tag"><img src="https://cdn.simpleicons.org/githubpages/222222" alt=""><span>GitHub Pages</span></span>
+              <span class="tech-tag"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Responsive Design</span></span>
+              <span class="tech-tag"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>SEO</span></span>
+            </div>
           </aside>
         </div>
       </article>
