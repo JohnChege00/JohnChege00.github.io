@@ -1,5 +1,24 @@
 window.PROJECTS = [
   {
+    slug: "esther-ntinyari-portfolios",
+    name: "Esther Ntinyari — Portfolio Suite",
+    tagline: "Three connected websites presenting Esther's modelling work, runway portfolio and personal visual diary.",
+    image: "https://johnchege00.github.io/esther-ntinyari/assets/images/image%208.jpg",
+    tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "GitHub Pages", "SEO"],
+    techIcons: {"HTML5":"html5","CSS3":"css3","JavaScript":"javascript","GitHub Pages":"github","Responsive Design":"fa-mobile-alt","SEO":"fa-search"},
+    techColors: {"HTML5":"#E34F26","CSS3":"#1572B6","JavaScript":"#F7DF1E","GitHub Pages":"#181717","Responsive Design":"#D62828","SEO":"#D62828"},
+    featured: true,
+    github: "",
+    demo: "https://johnchege00.github.io/esther-ntinyari/",
+    portfolioLinks: [
+      {label:"Modelling portfolio",url:"https://johnchege00.github.io/esther-ntinyari/"},
+      {label:"Runway portfolio",url:"https://johnchege00.github.io/esther-ntinyari-runway/"},
+      {label:"Visual diary",url:"https://johnchege00.github.io/Esther-ntinyari-polaroid-/"}
+    ],
+    caseStudyUrl: "/projects#esther-ntinyari-portfolios"
+  },
+
+  {
     slug: "student-clearance-system",
     name: "Enhanced Online Student Clearance System",
     tagline: "Online clearance and graduation application system for a university.",
