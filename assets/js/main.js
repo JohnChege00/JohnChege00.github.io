@@ -51,7 +51,17 @@
     var items = window.PROJECTS.filter(function (p) { return p.featured; });
     var html = items.map(function (p, i) {
       var num = String(i + 1).padStart(2, "0");
-      var tags = p.tags.slice(0, 4).map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("");
+      var tags = p.tags.slice(0, 4).map(function (t) {
+        var iconName = p.techIcons && p.techIcons[t] ? p.techIcons[t] : "";
+        var color = p.techColors && p.techColors[t] ? p.techColors[t].replace("#", "") : "D62828";
+        var icon = "";
+        if (iconName && iconName.indexOf("fa-") === 0) {
+          icon = '<i class="fa-solid ' + iconName + '" aria-hidden="true"></i>';
+        } else if (iconName) {
+          icon = '<img src="https://cdn.simpleicons.org/' + iconName + '/' + color + '" alt="" width="14" height="14" loading="lazy">';
+        }
+        return '<span class="tag">' + icon + '<span>' + t + '</span></span>';
+      }).join("");
       var image = p.image ? '<div class="project-image-wrapper"><img class="project-image" src="' + p.image + '" alt="' + p.name + '" loading="lazy" decoding="async"></div>' : "";
       var links = p.portfolioLinks ? '<div class="project-portfolio-links">' + p.portfolioLinks.map(function (link) { return '<a href="' + link.url + '" target="_blank" rel="noopener noreferrer">' + link.label + ' ↗</a>'; }).join("") + '</div>' : '<span class="card-link-arrow">View case study &rarr;</span>';
       var opening = p.portfolioLinks ? '<article class="project-preview-card">' : '<a class="project-preview-card" href="' + p.caseStudyUrl + '">';
