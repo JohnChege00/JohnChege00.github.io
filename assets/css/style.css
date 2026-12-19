@@ -1495,123 +1495,72 @@ button:focus:not(:focus-visible) {
   color: var(--ink-soft);
 }
 
-
-/* Dark theme */
-html[data-theme="dark"] {
-  --white: #171412;
-  --white-dim: #211d1a;
-  --black: #f5f3ef;
-  --line: rgba(245, 243, 239, 0.14);
-  --line-strong: rgba(245, 243, 239, 0.3);
-  --ink-soft: rgba(245, 243, 239, 0.68);
-  background: #171412;
-  color: #f5f3ef;
-}
-html[data-theme="dark"] .site-header,
-html[data-theme="dark"] .project-preview-card,
-html[data-theme="dark"] .skill-group,
-html[data-theme="dark"] .skill-group.is-primary,
-html[data-theme="dark"] .estimator-option,
-html[data-theme="dark"] .estimator-option:has(input:checked),
-html[data-theme="dark"] .tech-tag {
-  background: #211d1a;
-  color: #f5f3ef;
-}
-html[data-theme="dark"] .brand,
-html[data-theme="dark"] .nav-list a,
-html[data-theme="dark"] .about-copy,
-html[data-theme="dark"] .fact-row dd,
-html[data-theme="dark"] .timeline-item li,
-html[data-theme="dark"] .project-preview-card,
-html[data-theme="dark"] .estimator-option-title,
-html[data-theme="dark"] .estimator-result {
-  color: #f5f3ef;
-}
-html[data-theme="dark"] .project-preview-card:hover,
-html[data-theme="dark"] .tech-item:hover,
-html[data-theme="dark"] .skill-group.is-primary .tech-item:hover,
-html[data-theme="dark"] .estimator-option:hover {
-  background: #2a2521;
-}
-html[data-theme="dark"] .code-panel {
-  background: #090807;
-  color: #f5f3ef;
-  border-color: #090807;
-}
-html[data-theme="dark"] .contact-section,
-html[data-theme="dark"] .site-footer {
-  background: #090807;
-  color: #f5f3ef;
-}
-html[data-theme="dark"] .contact-section .section-head,
-html[data-theme="dark"] .contact-section .section-tag,
-html[data-theme="dark"] .contact-direct .label,
-html[data-theme="dark"] .contact-note-panel p,
-html[data-theme="dark"] .site-footer .footer-desc,
-html[data-theme="dark"] .footer-heading,
-html[data-theme="dark"] .footer-links a,
-html[data-theme="dark"] .footer-bottom {
-  color: rgba(245, 243, 239, 0.76);
-}
-html[data-theme="dark"] .nav-toggle,
-html[data-theme="dark"] .theme-toggle {
-  color: #f5f3ef;
-  border-color: rgba(245, 243, 239, 0.45);
-}
-html[data-theme="dark"] .btn-outline {
-  border-color: rgba(245, 243, 239, 0.55);
-  color: #f5f3ef;
-}
-html[data-theme="dark"] .btn-outline:hover {
-  background: #f5f3ef;
-  color: #171412;
-}
-html[data-theme="dark"] .estimator-pages-control input[type="number"] {
-  background: #211d1a;
-  color: #f5f3ef;
-  border-color: rgba(245, 243, 239, 0.45);
-}
-html[data-theme="dark"] .estimator-result {
-  border-color: rgba(245, 243, 239, 0.4);
-}
-html[data-theme="dark"] .skip-link {
-  background: #f5f3ef;
-  color: #171412;
-}
-.theme-toggle {
-  display: inline-flex;
+/* Keep the homepage introduction in two columns at every viewport width. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 40px;
-  min-width: 112px;
-  padding: 8px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--black);
-  font: 600 0.78rem var(--font-mono);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+  gap: clamp(10px, 2.5vw, 32px);
 }
-.theme-toggle:hover { border-color: var(--red); }
-.theme-toggle:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-.theme-toggle svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-html[data-theme="dark"] .theme-toggle { background: #302923; color: #f5f3ef; border-color: #65584e; }
-@media (max-width: 860px) {
-  .nav-cta { gap: 8px; }
-  .theme-toggle { min-width: 42px; width: 42px; height: 42px; padding: 0; }
-  .theme-toggle .theme-label { display: none; }
+
+.hero-grid > * {
+  min-width: 0;
 }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.code-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.code-panel pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 @media (max-width: 760px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 10px;
   }
-  .hero-name { font-size: clamp(1.2rem, 5vw, 2rem); }
-  .hero-role { font-size: clamp(0.78rem, 3vw, 1rem); }
-  .hero-intro { font-size: clamp(0.68rem, 2.4vw, 0.88rem); }
-  .hero-actions .btn { padding: 7px 8px; font-size: 0.65rem; }
-  .code-panel pre { font-size: clamp(0.42rem, 1.8vw, 0.65rem); padding: 7px; }
+
+  .hero-name {
+    font-size: clamp(1.2rem, 5vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-role {
+    font-size: clamp(0.78rem, 3vw, 1rem);
+    margin-bottom: 10px;
+  }
+
+  .hero-intro {
+    font-size: clamp(0.68rem, 2.4vw, 0.88rem);
+    margin-bottom: 12px;
+  }
+
+  .hero-actions {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .hero-actions .btn {
+    padding: 7px 8px;
+    font-size: 0.62rem;
+  }
+
+  .hero-links {
+    gap: 6px 10px;
+    font-size: 0.65rem;
+  }
+
+  .code-panel pre {
+    padding: 7px;
+    font-size: clamp(0.4rem, 1.8vw, 0.65rem);
+  }
 }
